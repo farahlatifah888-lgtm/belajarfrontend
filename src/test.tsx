@@ -1,6 +1,6 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 
 /**
  * PITCHREADY - Booking Flow
@@ -130,10 +130,10 @@ export default function BookingPage() {
                                 disabled={!opt.isAvailable}
                                 onClick={() => setSelectedDate(opt.date)}
                                 className={`flex-shrink-0 w-24 py-5 rounded-xl flex flex-col items-center justify-center transition-all border ${!opt.isAvailable
-                                        ? 'bg-[#1d2022] border-[#3b4b35]/20 opacity-30 cursor-not-allowed'
-                                        : selectedDate === opt.date
-                                            ? 'bg-[#25e500]/10 border-[#25e500] shadow-[0_0_15px_rgba(42,255,0,0.1)] relative'
-                                            : 'bg-[#1d2022] border-[#3b4b35] hover:border-[#25e500]/50'
+                                    ? 'bg-[#1d2022] border-[#3b4b35]/20 opacity-30 cursor-not-allowed'
+                                    : selectedDate === opt.date
+                                        ? 'bg-[#25e500]/10 border-[#25e500] shadow-[0_0_15px_rgba(42,255,0,0.1)] relative'
+                                        : 'bg-[#1d2022] border-[#3b4b35] hover:border-[#25e500]/50'
                                     }`}
                             >
                                 {selectedDate === opt.date && (
@@ -170,10 +170,10 @@ export default function BookingPage() {
                                 disabled={!slot.isAvailable}
                                 onClick={() => toggleSlot(slot.time)}
                                 className={`py-4 rounded-xl font-['Inter'] text-xs font-black tracking-widest flex items-center justify-center transition-all border ${!slot.isAvailable
-                                        ? 'bg-[#191c1e] border-transparent text-[#baccaf] opacity-20 cursor-not-allowed'
-                                        : selectedSlots.includes(slot.time)
-                                            ? 'bg-[#25e500] text-[#012200] border-[#25e500] shadow-[0_0_20px_rgba(37,229,0,0.3)]'
-                                            : 'bg-[#1d2022] border-[#3b4b35] text-[#e0e3e5] hover:border-[#25e500]/50'
+                                    ? 'bg-[#191c1e] border-transparent text-[#baccaf] opacity-20 cursor-not-allowed'
+                                    : selectedSlots.includes(slot.time)
+                                        ? 'bg-[#25e500] text-[#012200] border-[#25e500] shadow-[0_0_20px_rgba(37,229,0,0.3)]'
+                                        : 'bg-[#1d2022] border-[#3b4b35] text-[#e0e3e5] hover:border-[#25e500]/50'
                                     }`}
                             >
                                 {selectedSlots.includes(slot.time) && (
@@ -208,8 +208,8 @@ export default function BookingPage() {
                     <button
                         disabled={selectedSlots.length === 0}
                         className={`font-['Lexend'] text-sm font-black uppercase tracking-[0.15em] px-10 py-5 rounded-2xl flex items-center justify-center min-w-[200px] transition-all ${selectedSlots.length === 0
-                                ? 'bg-[#323537] text-[#baccaf] cursor-not-allowed opacity-50'
-                                : 'bg-[#25e500] text-[#012200] shadow-[0_0_30px_rgba(37,229,0,0.2)] hover:scale-[1.03] active:scale-[0.97]'
+                            ? 'bg-[#323537] text-[#baccaf] cursor-not-allowed opacity-50'
+                            : 'bg-[#25e500] text-[#012200] shadow-[0_0_30px_rgba(37,229,0,0.2)] hover:scale-[1.03] active:scale-[0.97]'
                             }`}
                     >
                         Proceed
